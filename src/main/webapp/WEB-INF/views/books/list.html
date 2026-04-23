@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head>
+    <title>Danh sách sách</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <h2>Danh sách sách</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Mã số</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Giá bán</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.id}">1</td>
+            <td th:text="${book.name}">Book Name</td>
+            <td th:text="${book.author}">Author</td>
+            <td th:text="${#numbers.formatDecimal(book.price, 1, 2)}">0.00</td>
+            <td>
+                <a th:href="@{/books/{id}(id=${book.id})}">Xem chi tiết</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>
